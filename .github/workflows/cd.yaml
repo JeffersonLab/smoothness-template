@@ -5,8 +5,14 @@ on:
     paths:
       - 'VERSION'
 
+permissions:
+  contents: read
+
 jobs:
   release:
+    permissions:
+      # Create the tag and the GitHub release
+      contents: write
     uses: jeffersonlab/java-workflows/.github/workflows/gh-release.yaml@v2
     with:
       files: build/libs/template.war
